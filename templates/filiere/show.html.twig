@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ filiere.nom }} – SchoolPrepar{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    {# Lien de retour vers la liste #}
+    <a href="{{ path('filiere_index') }}" class="btn btn-outline-secondary mb-4">
+        &larr; Retour aux filières
+    </a>
+
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h1 class="h3 mb-0">{{ filiere.nom }}</h1>
+        </div>
+        <div class="card-body p-4">
+
+            <p class="lead mb-4">{{ filiere.description }}</p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table">
+                        <tr>
+                            <th>Niveau d'études</th>
+                            <td>{{ filiere.niveau }}</td>
+                        </tr>
+                        <tr>
+                            <th>Durée de la formation</th>
+                            <td>{{ filiere.duree }}</td>
+                        </tr>
+                        <tr>
+                            <th>Débouchés</th>
+                            <td>{{ filiere.debouches }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil – SchoolPrepar{% endblock %}
+
+{% block body %}
+
+    {# Section héros avec présentation de la plateforme #}
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Bienvenue sur SchoolPrepar</h1>
+            <p class="lead mb-4">
+                Trouvez la filière et l'établissement qui correspondent à votre projet d'avenir.
+            </p>
+            <a href="{{ path('filiere_index') }}" class="btn btn-light btn-lg me-3">
+                Découvrir les filières
+            </a>
+        </div>
+    </section>
+
+    {# Section statistiques rapides #}
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">La plateforme en chiffres</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm p-4">
+                        <h3 class="text-primary fw-bold">{{ stats.filieres }}</h3>
+                        <p class="text-muted">Filières disponibles</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm p-4">
+                        <h3 class="text-primary fw-bold">{{ stats.etablissements }}</h3>
+                        <p class="text-muted">Établissements partenaires</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-0 shadow-sm p-4">
+                        <h3 class="text-primary fw-bold">{{ stats.etudiants }}</h3>
+                        <p class="text-muted">Étudiants accompagnés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Aperçu des filières mises en avant #}
+    <section class="bg-light py-5">
+        <div class="container">
+            <h2 class="mb-4">Filières à la une</h2>
+            <div class="row">
+                {% for filiere in filieres %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ filiere.nom }}</h5>
+                            <p class="card-text text-muted">{{ filiere.description }}</p>
+                            <a href="{{ path('filiere_show', {id: filiere.id}) }}" class="btn btn-sm btn-primary">
+                                En savoir plus
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune filière disponible pour le moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

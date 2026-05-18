@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Filières – SchoolPrepar{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <h1 class="mb-4">Toutes les filières</h1>
+
+    {# Chaque filière est affichée sous forme de carte cliquable #}
+    <div class="row">
+        {% for filiere in filieres %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">{{ filiere.nom }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">{{ filiere.description }}</p>
+                    <ul class="list-unstyled">
+                        <li><strong>Niveau :</strong> {{ filiere.niveau }}</li>
+                        <li><strong>Durée :</strong> {{ filiere.duree }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{{ path('filiere_show', {id: filiere.id}) }}" class="btn btn-outline-primary btn-sm">
+                        Voir le détail
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col">
+            <p class="text-muted">Aucune filière enregistrée pour le moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
