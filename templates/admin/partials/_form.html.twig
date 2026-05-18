@@ -1,0 +1,31 @@
+{#
+    Partial générique pour afficher un formulaire Symfony avec style Bootstrap.
+    Utilisé par new.html.twig et edit.html.twig de chaque entité admin.
+    Le bloc "form" doit être défini dans le template parent avec {{ form(form) }} ou manuellement.
+#}
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+        {% for field in form %}
+            {% if not field.vars.rendered %}
+            <div class="mb-3">
+                {{ form_label(field, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(field) }}
+            </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg me-1"></i> Enregistrer
+            </button>
+            <a href="{{ back_url }}" class="btn btn-outline-secondary">
+                <i class="bi bi-x me-1"></i> Annuler
+            </a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+</div>

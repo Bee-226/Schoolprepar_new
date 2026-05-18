@@ -2,29 +2,79 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Etablissement;
+use App\Form\EtablissementType;
+use App\Repository\EtablissementRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * Gestion des établissements dans le back-office.
- * TP2 : affichage en lecture seule. Les actions CRUD seront ajoutées au TP3.
- */
 #[Route('/admin/etablissements')]
 class AdminEtablissementController extends AbstractController
 {
-    private array $etablissements = [
-        ['id' => 1, 'nom' => 'IPNET Graduate School of Engineering', 'ville' => 'Libreville', 'telephone' => '+241 01 74 00 00', 'site_web' => '#'],
-        ['id' => 2, 'nom' => 'Université Omar Bongo',                'ville' => 'Libreville', 'telephone' => '+241 01 73 20 00', 'site_web' => '#'],
-        ['id' => 3, 'nom' => 'Institut Africain d\'Informatique',     'ville' => 'Libreville', 'telephone' => '+241 01 76 00 00', 'site_web' => '#'],
-        ['id' => 4, 'nom' => 'École Sup. de Technologie Franceville', 'ville' => 'Franceville','telephone' => '+241 02 XX XX XX', 'site_web' => '#'],
-    ];
-
     #[Route('', name: 'admin_etablissement_index')]
-    public function index(): Response
+    public function index(EtablissementRepository $repo): Response
     {
         return $this->render('admin/etablissement/index.html.twig', [
-            'etablissements' => $this->etablissements,
+            'etablissements' => $repo->findAll(),
         ]);
+    }
+
+    #[Route('/new', name: 'admin_etablissement_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $etablissement = new Etablissement();
+        $form          = $this->createForm(EtablissementType::class, $etablissement);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($etablissement);
+            $em->flush();
+            $this->addFlash('success', 'Établissement créé avec succès.');
+            return $this->redirectToRoute('admin_etablissement_index');
+        }
+
+        return $this->render('admin/etablissement/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'admin_etablissement_show', methods: ['GET'])]
+    public function show(Etablissement $etablissement): Response
+    {
+        return $this->render('admin/etablissement/show.html.twig', [
+            'etablissement' => $etablissement,
+        ]);
+    }
+
+    #[Route('/{id}/edit', name: 'admin_etablissement_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, Etablissement $etablissement, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(EtablissementType::class, $etablissement);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            $this->addFlash('success', 'Établissement modifié avec succès.');
+            return $this->redirectToRoute('admin_etablissement_index');
+        }
+
+        return $this->render('admin/etablissement/edit.html.twig', [
+            'etablissement' => $etablissement,
+            'form'          => $form,
+        ]);
+    }
+
+    #[Route('/{id}/delete', name: 'admin_etablissement_delete', methods: ['POST'])]
+    public function delete(Request $request, Etablissement $etablissement, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('delete-etab-'.$etablissement->getId(), $request->request->get('_token'))) {
+            $em->remove($etablissement);
+            $em->flush();
+            $this->addFlash('success', 'Établissement supprimé.');
+        }
+        return $this->redirectToRoute('admin_etablissement_index');
     }
 }

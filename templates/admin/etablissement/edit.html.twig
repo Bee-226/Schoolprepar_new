@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+{% block title %}Modifier {{ etablissement.nom }} – Admin{% endblock %}
+{% set active_section = 'etablissements' %}
+
+{% block body %}
+<div class="page-header">
+    <h2><i class="bi bi-pencil me-2" style="color:#27ae60;"></i>Modifier l'établissement</h2>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('admin_etablissement_index') }}">Établissements</a></li>
+            <li class="breadcrumb-item active">{{ etablissement.nom }}</li>
+        </ol>
+    </nav>
+</div>
+{% set back_url = path('admin_etablissement_index') %}
+{% include 'admin/partials/_form.html.twig' %}
+{% endblock %}

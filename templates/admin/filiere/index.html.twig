@@ -1,66 +1,74 @@
 {% extends 'admin/base.html.twig' %}
-
-{% block title %}Filières – Admin SchoolPrepar{% endblock %}
-
+{% block title %}Filières – Admin{% endblock %}
 {% set active_section = 'filieres' %}
 
 {% block body %}
+
+{# Messages flash (succès, erreur) #}
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+        <i class="bi bi-check-circle me-1"></i> {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+{% endfor %}
 
 <div class="page-header d-flex justify-content-between align-items-start">
     <div>
         <h2><i class="bi bi-mortarboard me-2 text-primary"></i>Gestion des filières</h2>
         <p class="text-muted mb-0">{{ filieres|length }} filière(s) enregistrée(s)</p>
     </div>
-    {# Bouton d'ajout – sera fonctionnel au TP3 avec le formulaire Doctrine #}
-    <button class="btn btn-primary" disabled title="Disponible au TP3">
+    <a href="{{ path('admin_filiere_new') }}" class="btn btn-primary">
         <i class="bi bi-plus-lg me-1"></i> Nouvelle filière
-    </button>
+    </a>
 </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead>
-                    <tr>
-                        <th class="py-3 ps-4">#</th>
-                        <th class="py-3">Nom</th>
-                        <th class="py-3">Niveau</th>
-                        <th class="py-3">Durée</th>
-                        <th class="py-3">Débouchés</th>
-                        <th class="py-3 pe-4">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for filiere in filieres %}
-                    <tr>
-                        <td class="ps-4 text-muted">{{ filiere.id }}</td>
-                        <td class="fw-semibold">{{ filiere.nom }}</td>
-                        <td>
-                            <span class="badge bg-primary">{{ filiere.niveau }}</span>
-                        </td>
-                        <td class="text-muted">{{ filiere.duree }}</td>
-                        <td class="text-muted small" style="max-width:200px;">
-                            {{ filiere.debouches|slice(0, 60) }}{% if filiere.debouches|length > 60 %}…{% endif %}
-                        </td>
-                        <td class="pe-4">
-                            {# Les boutons d'action seront câblés au TP3 #}
-                            <button class="btn btn-sm btn-outline-secondary me-1" disabled title="TP3">
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                            <button class="btn btn-sm btn-outline-danger" disabled title="TP3">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4 py-3">#</th>
+                    <th class="py-3">Nom</th>
+                    <th class="py-3">Niveau</th>
+                    <th class="py-3">Durée</th>
+                    <th class="py-3">Établissements</th>
+                    <th class="py-3 pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for filiere in filieres %}
+                <tr>
+                    <td class="ps-4 text-muted">{{ filiere.id }}</td>
+                    <td class="fw-semibold">{{ filiere.nom }}</td>
+                    <td><span class="badge bg-primary">{{ filiere.niveau }}</span></td>
+                    <td class="text-muted">{{ filiere.duree }}</td>
+                    <td class="text-muted">{{ filiere.etablissements|length }}</td>
+                    <td class="pe-4">
+                        <a href="{{ path('admin_filiere_show', {id: filiere.id}) }}"
+                           class="btn btn-sm btn-outline-secondary me-1" title="Détail">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ path('admin_filiere_edit', {id: filiere.id}) }}"
+                           class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {# Formulaire de suppression sécurisé par CSRF #}
+                        <form method="post" action="{{ path('admin_filiere_delete', {id: filiere.id}) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('Supprimer la filière {{ filiere.nom }} ?')">
+                            <input type="hidden" name="_token"
+                                   value="{{ csrf_token('delete-filiere-' ~ filiere.id) }}">
+                            <button class="btn btn-sm btn-outline-danger" title="Supprimer">
                                 <i class="bi bi-trash"></i>
                             </button>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-4">Aucune filière trouvée.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Aucune filière trouvée.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
 
