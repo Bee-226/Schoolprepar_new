@@ -1,0 +1,63 @@
+{#
+    Barre latérale du back-office.
+    active_section permet de surligner l'entrée de menu correspondant à la page courante.
+#}
+<aside class="sidebar d-flex flex-column py-3" style="
+    width: 240px;
+    min-height: 100vh;
+    background-color: #1a252f;
+    color: #ecf0f1;
+    flex-shrink: 0;
+">
+    {# Logo dans la sidebar #}
+    <div class="px-3 pb-3 mb-2 border-bottom border-secondary">
+        <span class="fw-bold fs-5">
+            <span style="color: #3498db;">School</span><span class="text-white">Prepar</span>
+        </span>
+        <br>
+        <small style="color: #7f8c8d;">Administration</small>
+    </div>
+
+    <nav class="flex-grow-1">
+        <ul class="nav flex-column px-2">
+
+            <li class="nav-item mb-1">
+                <a href="{{ path('admin_dashboard') }}"
+                   class="nav-link rounded d-flex align-items-center gap-2
+                          {{ active_section is defined and active_section == 'dashboard' ? 'active text-white' : '' }}"
+                   style="color: #bdc3c7;">
+                    <i class="bi bi-speedometer2"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="nav-item mb-1">
+                <a href="{{ path('admin_filiere_index') }}"
+                   class="nav-link rounded d-flex align-items-center gap-2
+                          {{ active_section is defined and active_section == 'filieres' ? 'active text-white' : '' }}"
+                   style="color: #bdc3c7;">
+                    <i class="bi bi-mortarboard"></i>
+                    Gestion des filières
+                </a>
+            </li>
+
+            <li class="nav-item mb-1">
+                <a href="{{ path('admin_etablissement_index') }}"
+                   class="nav-link rounded d-flex align-items-center gap-2
+                          {{ active_section is defined and active_section == 'etablissements' ? 'active text-white' : '' }}"
+                   style="color: #bdc3c7;">
+                    <i class="bi bi-building"></i>
+                    Gestion des établissements
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+
+    {# Lien retour vers le site public #}
+    <div class="px-3 pt-3 border-top border-secondary">
+        <a href="{{ path('home') }}" class="btn btn-outline-secondary btn-sm w-100">
+            <i class="bi bi-arrow-left me-1"></i> Voir le site
+        </a>
+    </div>
+</aside>

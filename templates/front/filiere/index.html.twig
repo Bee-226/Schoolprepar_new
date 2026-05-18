@@ -1,0 +1,53 @@
+{% extends 'front/base.html.twig' %}
+
+{% block title %}Filières – SchoolPrepar{% endblock %}
+
+{% set active_page = 'filieres' %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    {# En-tête de page avec fil d'Ariane #}
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active">Filières</li>
+        </ol>
+    </nav>
+
+    <h1 class="fw-bold mb-1">Toutes les filières</h1>
+    <p class="text-muted mb-4">{{ filieres|length }} formation(s) disponible(s) sur la plateforme</p>
+
+    <div class="row g-4">
+        {% for filiere in filieres %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-primary">{{ filiere.niveau }}</span>
+                        <span class="text-muted small">
+                            <i class="bi bi-clock me-1"></i>{{ filiere.duree }}
+                        </span>
+                    </div>
+                    <h5 class="card-title fw-bold">{{ filiere.nom }}</h5>
+                    <p class="card-text text-muted small">{{ filiere.description }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="{{ path('filiere_show', {id: filiere.id}) }}"
+                       class="btn btn-outline-primary btn-sm w-100">
+                        Voir le détail <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">Aucune filière disponible pour le moment.</div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

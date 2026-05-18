@@ -1,0 +1,28 @@
+{# Pied de page commun à toutes les pages du front-office #}
+<footer style="background-color: #1a252f; color: #bdc3c7;" class="mt-auto py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h6 class="text-white fw-bold mb-2">SchoolPrepar</h6>
+                <p class="small mb-0">La plateforme qui vous aide à choisir votre parcours et votre établissement.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-white fw-bold mb-2">Navigation</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{{ path('home') }}" class="text-decoration-none" style="color: #bdc3c7;">Accueil</a></li>
+                    <li><a href="{{ path('filiere_index') }}" class="text-decoration-none" style="color: #bdc3c7;">Filières</a></li>
+                    <li><a href="{{ path('etablissement_index') }}" class="text-decoration-none" style="color: #bdc3c7;">Établissements</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-white fw-bold mb-2">Contact</h6>
+                <p class="small mb-0">contact@schoolprepar.ga</p>
+                <p class="small mb-0">Libreville, Gabon</p>
+            </div>
+        </div>
+        <hr style="border-color: #2c3e50;">
+        <p class="text-center small mb-0">
+            &copy; {{ "now"|date("Y") }} SchoolPrepar – Tous droits réservés
+        </p>
+    </div>
+</footer>

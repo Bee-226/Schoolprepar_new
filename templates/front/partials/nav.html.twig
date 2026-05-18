@@ -1,0 +1,33 @@
+{#
+    Barre de navigation du front-office.
+    active_page est passé depuis chaque template pour surligner le lien courant.
+#}
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1a252f;">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="{{ path('home') }}">
+            <span style="color: #3498db;">School</span><span class="text-white">Prepar</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navFront">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navFront">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link {{ active_page is defined and active_page == 'home' ? 'active fw-semibold' : '' }}"
+                       href="{{ path('home') }}">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ active_page is defined and active_page == 'filieres' ? 'active fw-semibold' : '' }}"
+                       href="{{ path('filiere_index') }}">Filières</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ active_page is defined and active_page == 'etablissements' ? 'active fw-semibold' : '' }}"
+                       href="{{ path('etablissement_index') }}">Établissements</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
