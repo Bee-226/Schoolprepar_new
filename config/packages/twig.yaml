@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    # Thème Bootstrap 5 fourni par Symfony – applique automatiquement les classes form-control, form-label, etc.
+    form_themes: ['bootstrap_5_layout.html.twig']
 
 when@test:
     twig:
