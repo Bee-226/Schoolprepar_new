@@ -8,14 +8,19 @@ use App\Entity\Filiere;
 use App\Entity\Utilisateur;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
  * Données de test réalistes pour SchoolPrepar.
  * Charge : 5 filières, 5 établissements, 5 événements, 5 utilisateurs.
- * Les relations ManyToMany Filiere↔Etablissement sont également créées.
+ * Depuis TP4 : les mots de passe sont hachés via UserPasswordHasherInterface.
  */
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher
+    ) {}
+
     public function load(ObjectManager $manager): void
     {
         // ── Établissements ─────────────────────────────────────────────────
@@ -105,7 +110,7 @@ class AppFixtures extends Fixture
             $manager->persist($ev);
         }
 
-        // ── Utilisateurs (mots de passe en clair – hashage au TP4) ────────
+        // ── Utilisateurs avec mots de passe hachés ────────────────────────
         $users = [
             ['Obame',  'Jean-Pierre', 'jp.obame@schoolprepar.ga',  ['ROLE_ADMIN'], 'Admin@1234'],
             ['Mba',    'Alice',       'alice.mba@schoolprepar.ga',  ['ROLE_USER'],  'User@1234'],
@@ -113,10 +118,13 @@ class AppFixtures extends Fixture
             ['Ella',   'Sophie',      's.ella@schoolprepar.ga',     ['ROLE_USER'],  'User@1234'],
             ['Ndong',  'Christian',   'c.ndong@schoolprepar.ga',    ['ROLE_USER'],  'User@1234'],
         ];
-        foreach ($users as [$nom, $prenom, $email, $roles, $mdp]) {
+        foreach ($users as [$nom, $prenom, $email, $roles, $plainPassword]) {
             $user = (new Utilisateur())
                 ->setNom($nom)->setPrenom($prenom)
-                ->setEmail($email)->setRoles($roles)->setMotDePasse($mdp);
+                ->setEmail($email)->setRoles($roles);
+
+            // Le mot de passe est haché ici – jamais stocké en clair en base
+            $user->setPassword($this->passwordHasher->hashPassword($user, $plainPassword));
             $manager->persist($user);
         }
 

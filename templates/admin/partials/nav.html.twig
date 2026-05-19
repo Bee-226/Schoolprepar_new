@@ -1,22 +1,23 @@
-{# Barre du haut du back-office – affiche le titre de la section et un bouton de déconnexion (TP4) #}
+{# Barre du haut du back-office – affiche le nom de l'administrateur connecté et le bouton de déconnexion #}
 <nav class="navbar navbar-expand px-4 py-2 border-bottom shadow-sm"
      style="background-color: #ffffff; height: 56px;">
     <div class="d-flex align-items-center">
-        {# Bouton pour replier la sidebar sur mobile – fonctionnel en TP4 avec JS #}
-        <button class="btn btn-sm btn-light me-3 d-lg-none" id="sidebarToggle">
-            <i class="bi bi-list fs-5"></i>
-        </button>
         <span class="fw-semibold text-dark">
             {% block page_title %}Administration{% endblock %}
         </span>
     </div>
 
     <div class="ms-auto d-flex align-items-center gap-3">
-        <span class="text-muted small">
-            <i class="bi bi-person-circle me-1"></i>Administrateur
-        </span>
-        {# Lien de déconnexion – sera câblé au TP4 avec le système d'auth #}
-        <a href="#" class="btn btn-sm btn-outline-danger">
+        {# Affiche le nom de l'utilisateur connecté récupéré depuis la session Symfony #}
+        {% if app.user %}
+            <span class="text-muted small">
+                <i class="bi bi-person-circle me-1"></i>
+                {{ app.user.prenom }} {{ app.user.nom }}
+            </span>
+        {% endif %}
+
+        {# Lien de déconnexion câblé sur app_logout – intercepté par le firewall Symfony #}
+        <a href="{{ path('app_logout') }}" class="btn btn-sm btn-outline-danger">
             <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
         </a>
     </div>

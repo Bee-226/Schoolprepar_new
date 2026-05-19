@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: FiliereRepository::class)]
 class Filiere
@@ -17,6 +18,8 @@ class Filiere
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Le nom de la filière est obligatoire.')]
+    #[Assert\Length(max: 100, maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $nom = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -24,10 +27,12 @@ class Filiere
 
     // Exemple : Licence, Master, Doctorat
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: 'Le niveau est obligatoire.')]
     private ?string $niveau = null;
 
     // Exemple : "3 ans", "2 ans"
     #[ORM\Column(length: 30)]
+    #[Assert\NotBlank(message: 'La durée est obligatoire.')]
     private ?string $duree = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

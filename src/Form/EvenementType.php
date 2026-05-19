@@ -12,23 +12,42 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Formulaire personnalisé pour Evenement (TP4).
+ * widget single_text sur les dates pour afficher un sélecteur datetime natif du navigateur.
+ */
 class EvenementType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('titre', TextType::class)
-            ->add('description', TextareaType::class, ['required' => false])
+            ->add('titre', TextType::class, [
+                'label' => 'Titre de l\'événement',
+                'attr'  => ['placeholder' => 'Ex : Journée portes ouvertes 2025'],
+            ])
+            ->add('description', TextareaType::class, [
+                'label'    => 'Description',
+                'required' => false,
+                'attr'     => [
+                    'placeholder' => 'Programme, intervenants, informations pratiques…',
+                    'rows'        => 4,
+                ],
+            ])
             ->add('dateDebut', DateTimeType::class, [
-                'widget' => 'single_text', // affiche un input datetime-local
+                'label'  => 'Date et heure de début',
+                'widget' => 'single_text', // génère un <input type="datetime-local">
             ])
             ->add('dateFin', DateTimeType::class, [
+                'label'    => 'Date et heure de fin',
                 'widget'   => 'single_text',
                 'required' => false,
+                'help'     => 'Laisser vide si la date de fin n\'est pas encore connue.',
             ])
             ->add('filiere', EntityType::class, [
-                'class'        => Filiere::class,
+                'class'       => Filiere::class,
                 'choice_label' => 'nom',
+                'label'        => 'Filière concernée',
+                'placeholder'  => '-- Choisir une filière --',
             ])
         ;
     }
