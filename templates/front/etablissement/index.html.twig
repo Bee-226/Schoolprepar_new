@@ -1,67 +1,106 @@
 {% extends 'front/base.html.twig' %}
 
 {% block title %}Établissements – SchoolPrepar{% endblock %}
-
 {% set active_page = 'etablissements' %}
 
 {% block body %}
 
+{# ── Bannière de page ── #}
+<div class="page-banner">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-1" style="--bs-breadcrumb-divider: '›';">
+                <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
+                <li class="breadcrumb-item active">Établissements</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold text-white mb-1">Établissements partenaires</h1>
+        <p class="mb-0" style="color:rgba(255,255,255,0.65);">
+            <i class="bi bi-building me-1"></i>{{ etablissements|length }} établissement(s) référencé(s)
+        </p>
+    </div>
+</div>
+
 <div class="container py-5">
 
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
-            <li class="breadcrumb-item active">Établissements</li>
-        </ol>
-    </nav>
-
-    <h1 class="fw-bold mb-1">Établissements partenaires</h1>
-    <p class="text-muted mb-4">{{ etablissements|length }} établissement(s) référencé(s)</p>
+    {# Photos attribuées par index — une image par établissement #}
+    {% set etab_images = [
+        'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=700&q=80',
+        'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=80',
+        'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=700&q=80',
+        'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=700&q=80',
+        'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=80'
+    ] %}
 
     <div class="row g-4">
         {% for etab in etablissements %}
-        <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm">
+        <div class="col-md-6 fade-in-up">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                {# Photo de l'établissement — simple card-img-top #}
+                <img src="{{ etab_images[loop.index0 % etab_images|length] }}"
+                     alt="{{ etab.nom }}"
+                     style="height:180px; object-fit:cover; object-position:center 30%;">
+
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center mb-3">
-                        {# Icône générée depuis les initiales du nom #}
-                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
-                             style="width:48px; height:48px; font-weight:bold; font-size:18px; flex-shrink:0;">
-                            {{ etab.nom|slice(0, 1)|upper }}
+                        {# Initiale de l'établissement #}
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3 fw-bold flex-shrink-0"
+                             style="width:42px; height:42px; font-size:1rem;">
+                            {{ etab.nom|slice(0,1)|upper }}
                         </div>
                         <div>
                             <h5 class="card-title fw-bold mb-0">{{ etab.nom }}</h5>
+                            {% if etab.ville %}
                             <small class="text-muted">
-                                <i class="bi bi-geo-alt me-1"></i>{{ etab.ville }}
+                                <i class="bi bi-geo-alt me-1"></i>{{ etab.ville }}, Gabon
                             </small>
+                            {% endif %}
                         </div>
                     </div>
 
-                    <p class="card-text text-muted small">{{ etab.description }}</p>
+                    {% if etab.description %}
+                    <p class="card-text text-muted small">
+                        {{ etab.description|slice(0, 130) }}{% if etab.description|length > 130 %}…{% endif %}
+                    </p>
+                    {% endif %}
 
-                    <div class="mt-3">
-                        {% if etab.site_web %}
-                        <a href="{{ etab.site_web }}" target="_blank" rel="noopener"
-                           class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-globe me-1"></i> Site web
-                        </a>
-                        {% endif %}
+                    <div class="d-flex flex-wrap gap-3 mt-3">
                         {% if etab.telephone %}
-                        <span class="ms-2 text-muted small">
-                            <i class="bi bi-telephone me-1"></i>{{ etab.telephone }}
+                        <span class="small text-muted">
+                            <i class="bi bi-telephone me-1 text-primary"></i>{{ etab.telephone }}
                         </span>
+                        {% endif %}
+                        {% if etab.siteWeb %}
+                        <a href="{{ etab.siteWeb }}" target="_blank" rel="noopener"
+                           class="small text-decoration-none text-primary fw-semibold">
+                            <i class="bi bi-globe me-1"></i>Site web
+                        </a>
                         {% endif %}
                     </div>
                 </div>
+
+                {% if etab.filieres|length > 0 %}
+                <div class="card-footer bg-light border-top d-flex align-items-center justify-content-between px-4 py-2">
+                    <small class="text-muted">
+                        <i class="bi bi-mortarboard me-1 text-primary"></i>
+                        <strong>{{ etab.filieres|length }}</strong> filière(s)
+                    </small>
+                    <span class="badge" style="background:#e8f4fd; color:#2980b9;">Partenaire</span>
+                </div>
+                {% endif %}
+
             </div>
         </div>
         {% else %}
         <div class="col-12">
-            <div class="alert alert-info">Aucun établissement disponible pour le moment.</div>
+            <div class="alert alert-info text-center">
+                <i class="bi bi-building fs-2 d-block mb-2"></i>
+                Aucun établissement disponible pour le moment.
+            </div>
         </div>
         {% endfor %}
     </div>
-
 </div>
 
 {% endblock %}

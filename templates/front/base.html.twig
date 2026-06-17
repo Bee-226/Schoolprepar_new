@@ -5,30 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SchoolPrepar{% endblock %}</title>
 
+    {# Poppins pour les titres — Inter reste la police système par défaut #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        body { display: flex; flex-direction: column; min-height: 100vh; }
-        main { flex: 1; }
-
-        /* Couleur principale de la plateforme */
-        .btn-primary { background-color: #3498db; border-color: #3498db; }
-        .btn-primary:hover { background-color: #2980b9; border-color: #2980b9; }
-        .text-primary { color: #3498db !important; }
-        .bg-primary { background-color: #3498db !important; }
-        .border-primary { border-color: #3498db !important; }
-
-        /* Section héros de la page d'accueil */
-        .hero-section {
-            background: linear-gradient(135deg, #1a252f 0%, #3498db 100%);
-            color: white;
-            padding: 90px 0;
+        :root {
+            --sp-blue:   #3498db;
+            --sp-dark:   #1a252f;
         }
 
-        /* Cartes avec légère élévation au survol */
-        .card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+        main { flex: 1; }
+
+        /* Titres en Poppins */
+        h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+
+        /* ── Couleurs primaires ── */
+        .btn-primary  { background-color: var(--sp-blue); border-color: var(--sp-blue); }
+        .btn-primary:hover { background-color: #2980b9; border-color: #2980b9; }
+        .text-primary { color: var(--sp-blue) !important; }
+        .bg-primary   { background-color: var(--sp-blue) !important; }
+        .border-primary { border-color: var(--sp-blue) !important; }
+        .badge.bg-primary { background-color: var(--sp-blue) !important; }
+        .btn-outline-primary { color: var(--sp-blue); border-color: var(--sp-blue); }
+        .btn-outline-primary:hover { background-color: var(--sp-blue); border-color: var(--sp-blue); color: #fff; }
+
+        /* ── Héros de la page d'accueil ── */
+        .hero-section {
+            background:
+                linear-gradient(135deg, rgba(26,37,47,0.88) 0%, rgba(52,152,219,0.72) 100%),
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80')
+                center / cover no-repeat;
+            color: white;
+            padding: 100px 0 80px;
+        }
+
+        /* ── Cartes ── */
+        .card {
+            border-radius: 10px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.13) !important;
+        }
+
+        /* ── Bannière de page intérieure ── */
+        .page-banner {
+            background: linear-gradient(135deg, var(--sp-dark) 0%, #2c3e50 100%);
+            color: white;
+            padding: 2.5rem 0 2rem;
+        }
+        .page-banner .breadcrumb-item a { color: rgba(255,255,255,0.7); text-decoration: none; }
+        .page-banner .breadcrumb-item a:hover { color: #fff; }
+        .page-banner .breadcrumb-item.active { color: rgba(255,255,255,0.55); }
+
+        /* ── Scroll Reveal : état initial (masqué, JS ajoutera .visible) ── */
+        /*
+         * Quand JS est actif, la classe .js-ready est ajoutée à <body>.
+         * Seuls les éléments dans ce contexte sont masqués au départ,
+         * ce qui évite tout problème si JS est désactivé.
+         */
+        .js-ready .fade-in-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .js-ready .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Décalage progressif pour les éléments d'une même grille */
+        .js-ready .fade-in-up:nth-child(2) { transition-delay: 0.10s; }
+        .js-ready .fade-in-up:nth-child(3) { transition-delay: 0.20s; }
+        .js-ready .fade-in-up:nth-child(4) { transition-delay: 0.30s; }
+        .js-ready .fade-in-up:nth-child(5) { transition-delay: 0.40s; }
+        .js-ready .fade-in-up:nth-child(6) { transition-delay: 0.50s; }
+
+        /* ── Focus formulaires ── */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--sp-blue);
+            box-shadow: 0 0 0 0.2rem rgba(52,152,219,0.2);
+        }
+
+        /* ── Navbar avec ombre au scroll ── */
+        .navbar-sp { transition: box-shadow 0.25s ease; }
+        .navbar-sp.scrolled { box-shadow: 0 4px 18px rgba(0,0,0,0.28); }
+
+        /* ── Bouton scroll-to-top ── */
+        #scrollTop {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--sp-blue);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(52,152,219,0.4);
+        }
+        #scrollTop.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #scrollTop:hover { background: #2980b9; }
+
+        /* ── Images dans les cartes ── */
+        .card-img-top { transition: transform 0.35s ease; }
+        .card:hover .card-img-top { transform: scale(1.04); }
+        .card { overflow: hidden; }
     </style>
 
     {% block stylesheets %}{% endblock %}
@@ -37,13 +142,96 @@
 
     {% include 'front/partials/nav.html.twig' %}
 
+    {# Messages flash globaux #}
+    {% if app.flashes|length > 0 %}
+    <div class="container mt-3">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ type == 'success' ? 'success' : (type == 'error' ? 'danger' : type) }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <main>
         {% block body %}{% endblock %}
     </main>
 
     {% include 'front/partials/footer.html.twig' %}
 
+    {# Bouton retour en haut de page #}
+    <button id="scrollTop" title="Retour en haut" aria-label="Retour en haut">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── Marque le <body> comme "JS actif" pour les transitions CSS ──
+        document.body.classList.add('js-ready');
+
+        // ── 1. Ombre navbar au scroll ──
+        const navbar = document.querySelector('.navbar-sp');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', function () {
+            const y = window.scrollY;
+            if (navbar) navbar.classList.toggle('scrolled', y > 40);
+            // Affiche le bouton scroll-to-top après 300px de défilement
+            if (scrollTopBtn) scrollTopBtn.classList.toggle('show', y > 300);
+        });
+
+        scrollTopBtn?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ── 2. Scroll Reveal avec Intersection Observer ──
+        // Observe chaque élément .fade-in-up et ajoute .visible quand il entre dans l'écran.
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // On arrête d'observer une fois l'animation déclenchée
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in-up').forEach(function (el) {
+            revealObserver.observe(el);
+        });
+
+        // ── 3. Compteur animé pour les statistiques ──
+        // Cible les éléments portant l'attribut data-count="N".
+        function runCounter(el) {
+            const target = parseInt(el.dataset.count, 10);
+            const suffix = el.dataset.suffix || '';
+            let current = 0;
+            // Calcule un pas pour atteindre la cible en ~50 frames
+            const step = Math.max(1, Math.ceil(target / 50));
+            const interval = setInterval(function () {
+                current = Math.min(current + step, target);
+                el.textContent = current + suffix;
+                if (current >= target) clearInterval(interval);
+            }, 28);
+        }
+
+        const counterObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && !entry.target.dataset.counted) {
+                    entry.target.dataset.counted = 'true';
+                    runCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.6 });
+
+        document.querySelectorAll('[data-count]').forEach(function (el) {
+            counterObserver.observe(el);
+        });
+    </script>
     {% block javascripts %}{% endblock %}
 
 </body>

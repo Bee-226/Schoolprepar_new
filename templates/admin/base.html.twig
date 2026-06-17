@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Admin – SchoolPrepar{% endblock %}</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
@@ -41,6 +44,9 @@
         /* Tables dans le back-office */
         .table th { background-color: #f8f9fa; font-weight: 600; }
 
+        /* Titres en Poppins dans l'admin */
+        h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+
         /* Badge de comptage dans le titre de page */
         .page-header { margin-bottom: 24px; }
         .page-header h2 { font-weight: 700; color: #2c3e50; }
@@ -62,6 +68,21 @@
 
         {# Zone de contenu principale du back-office #}
         <main class="admin-main">
+
+            {# Messages flash — confirmation de création, modification, suppression #}
+            {% if app.flashes|length > 0 %}
+            <div class="mb-4">
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ type == 'success' ? 'success' : (type == 'error' ? 'danger' : type) }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
             {% block body %}{% endblock %}
         </main>
 

@@ -6,53 +6,72 @@
 
 {% block body %}
 
+{# ── Bannière de page ── #}
+<div class="page-banner">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-1" style="--bs-breadcrumb-divider: '›';">
+                <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('filiere_index') }}">Filières</a></li>
+                <li class="breadcrumb-item active">{{ filiere.nom }}</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold text-white mb-0">{{ filiere.nom }}</h1>
+    </div>
+</div>
+
 <div class="container py-5">
-
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
-            <li class="breadcrumb-item"><a href="{{ path('filiere_index') }}">Filières</a></li>
-            <li class="breadcrumb-item active">{{ filiere.nom }}</li>
-        </ol>
-    </nav>
-
     <div class="row g-4">
 
-        {# Bloc principal : informations détaillées de la filière #}
-        <div class="col-lg-8">
+        {# Bloc principal : détail de la filière #}
+        <div class="col-lg-8 fade-in-up">
             <div class="card border-0 shadow-sm">
+                {# Barre de couleur en haut #}
+                <div style="height:5px; background:linear-gradient(90deg, #1a252f, #3498db); border-radius:10px 10px 0 0;"></div>
                 <div class="card-body p-4">
-                    <span class="badge bg-primary mb-2">{{ filiere.niveau }}</span>
-                    <h1 class="h2 fw-bold mb-3">{{ filiere.nom }}</h1>
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-primary fs-6">{{ filiere.niveau }}</span>
+                        {% if filiere.duree %}
+                        <span class="badge" style="background:#f0f4f8; color:#555; font-size:0.85rem;">
+                            <i class="bi bi-clock me-1"></i>{{ filiere.duree }}
+                        </span>
+                        {% endif %}
+                    </div>
+
                     <p class="lead text-muted">{{ filiere.description }}</p>
 
-                    <hr>
-
-                    <h5 class="fw-bold"><i class="bi bi-briefcase me-2 text-primary"></i>Débouchés</h5>
+                    {% if filiere.debouches %}
+                    <hr class="my-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-briefcase me-2 text-primary"></i>Débouchés professionnels
+                    </h5>
                     <p class="text-muted">{{ filiere.debouches }}</p>
+                    {% endif %}
                 </div>
             </div>
         </div>
 
-        {# Bloc latéral : informations rapides #}
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-primary text-white fw-bold">
+        {# Bloc latéral : résumé + navigation #}
+        <div class="col-lg-4 fade-in-up">
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-header text-white fw-bold" style="background:#1a252f;">
                     <i class="bi bi-info-circle me-1"></i> En bref
                 </div>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">Niveau</span>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Niveau</span>
                         <strong>{{ filiere.niveau }}</strong>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">Durée</span>
+                    {% if filiere.duree %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Durée</span>
                         <strong>{{ filiere.duree }}</strong>
                     </li>
+                    {% endif %}
                 </ul>
             </div>
 
-            <a href="{{ path('filiere_index') }}" class="btn btn-outline-secondary w-100 mt-3">
+            <a href="{{ path('filiere_index') }}" class="btn btn-outline-secondary w-100">
                 <i class="bi bi-arrow-left me-1"></i> Retour aux filières
             </a>
         </div>

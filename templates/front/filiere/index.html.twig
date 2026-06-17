@@ -6,34 +6,55 @@
 
 {% block body %}
 
+{# ── Bannière de page ── #}
+<div class="page-banner">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-1" style="--bs-breadcrumb-divider: '›';">
+                <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
+                <li class="breadcrumb-item active">Filières</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold text-white mb-1">Toutes les filières</h1>
+        <p class="mb-0" style="color:rgba(255,255,255,0.65);">
+            <i class="bi bi-mortarboard me-1"></i>{{ filieres|length }} formation(s) disponible(s)
+        </p>
+    </div>
+</div>
+
 <div class="container py-5">
 
-    {# En-tête de page avec fil d'Ariane #}
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
-            <li class="breadcrumb-item active">Filières</li>
-        </ol>
-    </nav>
-
-    <h1 class="fw-bold mb-1">Toutes les filières</h1>
-    <p class="text-muted mb-4">{{ filieres|length }} formation(s) disponible(s) sur la plateforme</p>
+    {# Icônes associées aux domaines d'études (par index cyclique) #}
+    {% set icons = ['bi-cpu', 'bi-briefcase', 'bi-heart-pulse', 'bi-palette', 'bi-calculator', 'bi-book'] %}
+    {% set bg_colors = ['#dbeafe','#fef9c3','#fce7f3','#dcfce7','#ede9fe','#ffedd5'] %}
+    {% set icon_colors = ['#2563eb','#b45309','#db2777','#16a34a','#7c3aed','#ea580c'] %}
 
     <div class="row g-4">
         {% for filiere in filieres %}
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 fade-in-up">
             <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="card-body p-4">
+
+                    {# Icône de domaine #}
+                    <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:50px;height:50px;background:{{ bg_colors[loop.index0 % bg_colors|length] }};">
+                        <i class="bi {{ icons[loop.index0 % icons|length] }} fs-4"
+                           style="color:{{ icon_colors[loop.index0 % icon_colors|length] }};"></i>
+                    </div>
+
+                    <div class="mb-2 d-flex gap-2 flex-wrap">
                         <span class="badge bg-primary">{{ filiere.niveau }}</span>
-                        <span class="text-muted small">
+                        {% if filiere.duree %}
+                        <span class="badge" style="background:#f0f4f8; color:#555;">
                             <i class="bi bi-clock me-1"></i>{{ filiere.duree }}
                         </span>
+                        {% endif %}
                     </div>
+
                     <h5 class="card-title fw-bold">{{ filiere.nom }}</h5>
                     <p class="card-text text-muted small">{{ filiere.description }}</p>
                 </div>
-                <div class="card-footer bg-transparent border-top-0">
+                <div class="card-footer bg-transparent border-top-0 px-4 pb-4">
                     <a href="{{ path('filiere_show', {id: filiere.id}) }}"
                        class="btn btn-outline-primary btn-sm w-100">
                         Voir le détail <i class="bi bi-arrow-right ms-1"></i>

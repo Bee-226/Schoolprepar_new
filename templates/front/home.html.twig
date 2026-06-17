@@ -2,83 +2,119 @@
 
 {% block title %}Accueil – SchoolPrepar{% endblock %}
 
-{# On signale à la navbar quelle page est active #}
 {% set active_page = 'home' %}
 
 {% block body %}
 
-    {# ── Section Héros ───────────────────────────────────────────────────── #}
+    {# ── Section Héros : gradient sur photo ── #}
     <section class="hero-section text-center">
         <div class="container">
+            <p class="text-uppercase fw-semibold mb-3" style="color:rgba(255,255,255,0.6); letter-spacing:0.1em; font-size:0.85rem;">
+                Plateforme d'orientation — Gabon
+            </p>
             <h1 class="display-4 fw-bold mb-3">Trouvez votre voie avec SchoolPrepar</h1>
-            <p class="lead mb-4 opacity-75">
+            <p class="lead mb-5 mx-auto" style="opacity:0.80; max-width:540px;">
                 Explorez les filières et les établissements partenaires pour construire votre projet d'avenir.
             </p>
-            <a href="{{ path('filiere_index') }}" class="btn btn-light btn-lg me-2">
-                <i class="bi bi-mortarboard me-1"></i> Voir les filières
-            </a>
-            <a href="{{ path('etablissement_index') }}" class="btn btn-outline-light btn-lg">
-                <i class="bi bi-building me-1"></i> Nos établissements
-            </a>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{{ path('filiere_index') }}" class="btn btn-light btn-lg px-4">
+                    <i class="bi bi-mortarboard me-2"></i>Voir les filières
+                </a>
+                <a href="{{ path('etablissement_index') }}" class="btn btn-outline-light btn-lg px-4">
+                    <i class="bi bi-building me-2"></i>Nos établissements
+                </a>
+            </div>
         </div>
     </section>
 
-    {# ── Statistiques ────────────────────────────────────────────────────── #}
+    {# ── Statistiques ── #}
     <section class="py-5 bg-light">
         <div class="container">
             <div class="row text-center g-4">
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm py-4">
-                        <div class="card-body">
-                            <i class="bi bi-mortarboard-fill text-primary fs-1 mb-2"></i>
-                            <h2 class="fw-bold text-primary">{{ stats.filieres }}</h2>
-                            <p class="text-muted mb-0">Filières disponibles</p>
+
+                <div class="col-md-4 fade-in-up">
+                    <div class="card border-0 shadow-sm h-100" style="border-top: 4px solid #3498db;">
+                        <div class="card-body py-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width:60px;height:60px;background:rgba(52,152,219,0.1);">
+                                <i class="bi bi-mortarboard-fill text-primary fs-3"></i>
+                            </div>
+                            <h2 class="fw-bold text-primary mb-1">
+                                <span data-count="{{ stats.filieres }}">{{ stats.filieres }}</span>
+                            </h2>
+                            <p class="text-muted mb-0 small">Filières disponibles</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm py-4">
-                        <div class="card-body">
-                            <i class="bi bi-building-fill text-primary fs-1 mb-2"></i>
-                            <h2 class="fw-bold text-primary">{{ stats.etablissements }}</h2>
-                            <p class="text-muted mb-0">Établissements partenaires</p>
+
+                <div class="col-md-4 fade-in-up">
+                    <div class="card border-0 shadow-sm h-100" style="border-top: 4px solid #3498db;">
+                        <div class="card-body py-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width:60px;height:60px;background:rgba(52,152,219,0.1);">
+                                <i class="bi bi-building-fill text-primary fs-3"></i>
+                            </div>
+                            <h2 class="fw-bold text-primary mb-1">
+                                <span data-count="{{ stats.etablissements }}">{{ stats.etablissements }}</span>
+                            </h2>
+                            <p class="text-muted mb-0 small">Établissements partenaires</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm py-4">
-                        <div class="card-body">
-                            <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
-                            <h2 class="fw-bold text-primary">{{ stats.etudiants }}</h2>
-                            <p class="text-muted mb-0">Étudiants accompagnés</p>
+
+                <div class="col-md-4 fade-in-up">
+                    <div class="card border-0 shadow-sm h-100" style="border-top: 4px solid #3498db;">
+                        <div class="card-body py-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width:60px;height:60px;background:rgba(52,152,219,0.1);">
+                                <i class="bi bi-people-fill text-primary fs-3"></i>
+                            </div>
+                            <h2 class="fw-bold text-primary mb-1">
+                                <span data-count="{{ stats.etudiants }}" data-suffix="+">{{ stats.etudiants }}+</span>
+                            </h2>
+                            <p class="text-muted mb-0 small">Étudiants accompagnés</p>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    {# ── Filières à la une ───────────────────────────────────────────────── #}
+    {# ── Filières à la une ── #}
     <section class="py-5">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="fw-bold mb-0">Filières à la une</h2>
+                <div>
+                    <h2 class="fw-bold mb-1">Filières à la une</h2>
+                    <p class="text-muted small mb-0">Découvrez les formations les plus demandées</p>
+                </div>
                 <a href="{{ path('filiere_index') }}" class="btn btn-outline-primary btn-sm">
-                    Voir toutes <i class="bi bi-arrow-right ms-1"></i>
+                    Toutes les filières <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
+
             <div class="row g-4">
                 {% for filiere in filieres %}
-                <div class="col-md-4">
+                <div class="col-md-4 fade-in-up">
                     <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body">
+                        {# Bande colorée en haut de la carte #}
+                        <div style="height:6px; background:linear-gradient(90deg, #1a252f, #3498db); border-radius:10px 10px 0 0;"></div>
+                        <div class="card-body pt-3">
                             <span class="badge bg-primary mb-2">{{ filiere.niveau }}</span>
+                            {% if filiere.duree %}
+                            <span class="badge ms-1 mb-2" style="background:#f0f4f8; color:#555;">
+                                <i class="bi bi-clock me-1"></i>{{ filiere.duree }}
+                            </span>
+                            {% endif %}
                             <h5 class="card-title fw-bold">{{ filiere.nom }}</h5>
-                            <p class="card-text text-muted small">{{ filiere.description }}</p>
+                            <p class="card-text text-muted small">
+                                {{ filiere.description|slice(0, 110) }}{% if filiere.description|length > 110 %}…{% endif %}
+                            </p>
                         </div>
-                        <div class="card-footer bg-transparent border-0 pt-0">
-                            <a href="{{ path('filiere_show', {id: filiere.id}) }}" class="btn btn-sm btn-primary">
-                                En savoir plus
+                        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
+                            <a href="{{ path('filiere_show', {id: filiere.id}) }}" class="btn btn-sm btn-primary w-100">
+                                En savoir plus <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
                     </div>
@@ -88,13 +124,40 @@
         </div>
     </section>
 
-    {# ── Appel à l'action ────────────────────────────────────────────────── #}
-    <section class="py-5" style="background-color: #1a252f;">
-        <div class="container text-center text-white">
+    {# ── Comment ça marche ── #}
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Comment ça marche ?</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4 fade-in-up">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold text-white"
+                         style="width:54px;height:54px;background:#3498db;font-size:1.2rem;font-family:'Poppins',sans-serif;">1</div>
+                    <h5 class="fw-bold">Explorez les filières</h5>
+                    <p class="text-muted small">Parcourez notre catalogue de formations pour trouver celles qui correspondent à vos objectifs.</p>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold text-white"
+                         style="width:54px;height:54px;background:#3498db;font-size:1.2rem;font-family:'Poppins',sans-serif;">2</div>
+                    <h5 class="fw-bold">Choisissez un établissement</h5>
+                    <p class="text-muted small">Comparez les établissements partenaires qui proposent la filière de votre choix.</p>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold text-white"
+                         style="width:54px;height:54px;background:#3498db;font-size:1.2rem;font-family:'Poppins',sans-serif;">3</div>
+                    <h5 class="fw-bold">Préparez votre avenir</h5>
+                    <p class="text-muted small">Accédez aux informations pour préparer votre candidature et construire votre parcours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ── Appel à l'action ── #}
+    <section class="py-5 text-white text-center" style="background-color: #1a252f;">
+        <div class="container">
             <h3 class="fw-bold mb-2">Prêt à commencer votre parcours ?</h3>
-            <p class="mb-4 opacity-75">Découvrez tous les établissements qui vous accueillent.</p>
-            <a href="{{ path('etablissement_index') }}" class="btn btn-light btn-lg">
-                <i class="bi bi-building me-1"></i> Explorer les établissements
+            <p class="mb-4 opacity-75">Découvrez tous les établissements qui vous accueillent et choisissez la meilleure formation.</p>
+            <a href="{{ path('etablissement_index') }}" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-building me-2"></i>Explorer les établissements
             </a>
         </div>
     </section>
