@@ -2,66 +2,86 @@
 
 {% block title %}Créer un compte – SchoolPrepar{% endblock %}
 
-{% block body %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
+{# Pas de footer sur la page d'inscription #}
+{% block footer %}{% endblock %}
 
-            <div class="text-center mb-4">
-                <h2 class="fw-bold">
-                    <span style="color: #3498db;">School</span><span>Prepar</span>
-                </h2>
-                <p class="text-muted">Créez votre compte gratuitement</p>
+{% block body %}
+<div class="min-vh-100 d-flex" style="background: #f0f4f8; margin-top: -72px; padding-top: 72px;">
+
+    {# ── Côté gauche : visuel ── #}
+    <div class="d-none d-lg-flex col-lg-5 align-items-center justify-content-center text-white p-5"
+         style="background: linear-gradient(145deg, rgba(15,28,37,0.88) 0%, rgba(52,152,219,0.80) 100%),
+                            url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80');
+                background-size: cover; background-position: center;">
+        <div class="text-center px-4">
+            <div class="mb-4">
+                <span class="fw-bold" style="font-family:'Poppins',sans-serif; font-size:2rem;">
+                    <span style="color:#74b9ff;">School</span>Prepar
+                </span>
+            </div>
+            <h2 class="fw-bold mb-3" style="font-family:'Poppins',sans-serif;">
+                Rejoignez notre communauté
+            </h2>
+            <p class="opacity-75" style="line-height:1.7;">
+                Créez votre compte gratuitement et accédez à toutes les ressources pour construire votre avenir.
+            </p>
+            <div class="mt-4 p-3 rounded-3" style="background:rgba(255,255,255,0.1);">
+                <i class="bi bi-shield-check fs-2 mb-2 d-block" style="color:#74b9ff;"></i>
+                <small class="opacity-75">Inscription 100% gratuite et sécurisée</small>
+            </div>
+        </div>
+    </div>
+
+    {# ── Côté droit : formulaire ── #}
+    <div class="col-12 col-lg-7 d-flex align-items-center justify-content-center p-4">
+        <div class="w-100" style="max-width: 500px;">
+
+            <div class="mb-4">
+                <h3 class="fw-bold mb-1" style="font-family:'Poppins',sans-serif;">Créer un compte</h3>
+                <p class="text-muted small">Remplissez le formulaire pour rejoindre SchoolPrepar</p>
             </div>
 
-            {# Messages flash (confirmation d'inscription, erreurs) #}
-            {% for message in app.flashes('success') %}
-                <div class="alert alert-success">{{ message }}</div>
-            {% endfor %}
-            {% for message in app.flashes('error') %}
-                <div class="alert alert-danger">{{ message }}</div>
-            {% endfor %}
-
-            <div class="card border-0 shadow-sm">
+            <div class="card border-0 shadow-sm" style="border-radius:16px;">
                 <div class="card-body p-4">
 
                     {{ form_start(form) }}
 
-                    {# Affiche chaque champ individuellement pour un meilleur contrôle du rendu #}
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            {{ form_label(form.nom) }}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            {{ form_label(form.nom, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
                             {{ form_widget(form.nom) }}
-                            {{ form_errors(form.nom) }}
+                            <div class="text-danger small mt-1">{{ form_errors(form.nom) }}</div>
                         </div>
-                        <div class="col-md-6 mb-3">
-                            {{ form_label(form.prenom) }}
+                        <div class="col-md-6">
+                            {{ form_label(form.prenom, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
                             {{ form_widget(form.prenom) }}
-                            {{ form_errors(form.prenom) }}
+                            <div class="text-danger small mt-1">{{ form_errors(form.prenom) }}</div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        {{ form_label(form.email) }}
+                    <div class="mt-3">
+                        {{ form_label(form.email, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
                         {{ form_widget(form.email) }}
-                        {{ form_errors(form.email) }}
+                        <div class="text-danger small mt-1">{{ form_errors(form.email) }}</div>
                     </div>
 
-                    <div class="mb-3">
-                        {{ form_label(form.plainPassword.first) }}
+                    <div class="mt-3">
+                        {{ form_label(form.plainPassword.first, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
                         {{ form_widget(form.plainPassword.first) }}
-                        {{ form_errors(form.plainPassword.first) }}
+                        <div class="text-danger small mt-1">{{ form_errors(form.plainPassword.first) }}</div>
                     </div>
 
-                    <div class="mb-3">
-                        {{ form_label(form.plainPassword.second) }}
+                    <div class="mt-3 mb-4">
+                        {{ form_label(form.plainPassword.second, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
                         {{ form_widget(form.plainPassword.second) }}
-                        {{ form_errors(form.plainPassword.second) }}
-                        {{ form_errors(form.plainPassword) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(form.plainPassword.second) }}
+                            {{ form_errors(form.plainPassword) }}
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="bi bi-person-plus me-1"></i> Créer mon compte
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="bi bi-person-plus me-2"></i>Créer mon compte
                     </button>
 
                     {{ form_end(form) }}
@@ -69,12 +89,15 @@
                 </div>
             </div>
 
-            <div class="text-center mt-3">
-                <span class="text-muted">Déjà inscrit ?</span>
-                <a href="{{ path('app_login') }}" class="ms-1 text-decoration-none">Se connecter</a>
+            <div class="text-center mt-4">
+                <span class="text-muted small">Déjà un compte ?</span>
+                <a href="{{ path('app_login') }}" class="ms-1 small fw-semibold text-decoration-none" style="color:#3498db;">
+                    Se connecter
+                </a>
             </div>
 
         </div>
     </div>
+
 </div>
 {% endblock %}

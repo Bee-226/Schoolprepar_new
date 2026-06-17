@@ -1,63 +1,162 @@
 {% extends 'front/base.html.twig' %}
 
 {% block title %}{{ filiere.nom }} – SchoolPrepar{% endblock %}
-
 {% set active_page = 'filieres' %}
+
+{% set filiere_images = [
+    'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=80',
+    'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1400&q=80',
+    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=80',
+    'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1400&q=80',
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80'
+] %}
 
 {% block body %}
 
+{# ── Bannière avec image de la filière ── #}
+<section class="position-relative overflow-hidden" style="min-height:260px; display:flex; align-items:flex-end;">
+    <img src="{{ filiere_images[filiere.id % filiere_images|length] }}"
+         alt="{{ filiere.nom }}"
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,28,37,0.4) 0%,rgba(15,28,37,0.92) 100%);"></div>
+    <div class="container position-relative pb-4 pt-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-3" style="--bs-breadcrumb-divider: '›';">
+                <li class="breadcrumb-item"><a href="{{ path('home') }}" class="text-white-50 text-decoration-none">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('filiere_index') }}" class="text-white-50 text-decoration-none">Filières</a></li>
+                <li class="breadcrumb-item active text-white-50">{{ filiere.nom }}</li>
+            </ol>
+        </nav>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <span class="badge px-3 py-2 fw-semibold" style="background:#3498db; border-radius:8px; font-size:0.8rem;">
+                {{ filiere.niveau }}
+            </span>
+            <span class="text-white-50 small"><i class="bi bi-clock me-1"></i>{{ filiere.duree }}</span>
+        </div>
+        <h1 class="fw-bold text-white mb-0 mt-2" style="text-shadow:0 2px 12px rgba(0,0,0,0.4);">{{ filiere.nom }}</h1>
+    </div>
+</section>
+
 <div class="container py-5">
-
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
-            <li class="breadcrumb-item"><a href="{{ path('filiere_index') }}">Filières</a></li>
-            <li class="breadcrumb-item active">{{ filiere.nom }}</li>
-        </ol>
-    </nav>
-
     <div class="row g-4">
 
-        {# Bloc principal : informations détaillées de la filière #}
+        {# ── Contenu principal ── #}
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm">
+
+            <div class="card border-0 shadow-sm mb-4" data-aos="fade-up">
                 <div class="card-body p-4">
-                    <span class="badge bg-primary mb-2">{{ filiere.niveau }}</span>
-                    <h1 class="h2 fw-bold mb-3">{{ filiere.nom }}</h1>
-                    <p class="lead text-muted">{{ filiere.description }}</p>
-
-                    <hr>
-
-                    <h5 class="fw-bold"><i class="bi bi-briefcase me-2 text-primary"></i>Débouchés</h5>
-                    <p class="text-muted">{{ filiere.debouches }}</p>
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-book me-2 text-primary"></i>Description de la formation
+                    </h4>
+                    <p class="text-muted mb-0" style="line-height:1.85; font-size:1.02rem;">{{ filiere.description }}</p>
                 </div>
             </div>
+
+            {% if filiere.debouches %}
+            <div class="card border-0 shadow-sm mb-4" data-aos="fade-up" data-aos-delay="80">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-briefcase me-2 text-primary"></i>Débouchés professionnels
+                    </h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for debouche in filiere.debouches|split(',') %}
+                            <span class="badge rounded-pill px-3 py-2 fw-normal"
+                                  style="background:#3498db14; color:#2980b9; border:1px solid #3498db25; font-size:0.85rem;">
+                                <i class="bi bi-check2 me-1"></i>{{ debouche|trim }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {# Établissements avec images génériques #}
+            {% if filiere.etablissements|length > 0 %}
+            {% set etab_images = [
+                'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=400&q=80',
+                'https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80',
+                'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&q=80',
+                'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=80',
+                'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&q=80'
+            ] %}
+            <div class="card border-0 shadow-sm" data-aos="fade-up" data-aos-delay="160">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-building me-2 text-primary"></i>
+                        Établissements proposant cette filière
+                    </h4>
+                    <div class="row g-3">
+                        {% for etab in filiere.etablissements %}
+                        <div class="col-md-6">
+                            <div class="rounded-3 overflow-hidden border" style="border-color:#eef0f3 !important;">
+                                <div style="height:90px; overflow:hidden; position:relative;">
+                                    <img src="{{ etab_images[loop.index0 % etab_images|length] }}"
+                                         alt="{{ etab.nom }}"
+                                         style="width:100%;height:100%;object-fit:cover;">
+                                    <div style="position:absolute;inset:0;background:rgba(15,28,37,0.45);"></div>
+                                </div>
+                                <div class="p-3 d-flex align-items-center gap-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                                         style="width:38px;height:38px;background:#3498db;color:white;font-weight:700;font-size:0.95rem;">
+                                        {{ etab.nom|slice(0,1)|upper }}
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold small">{{ etab.nom }}</div>
+                                        {% if etab.ville %}<div class="text-muted" style="font-size:0.78rem;"><i class="bi bi-geo-alt me-1"></i>{{ etab.ville }}</div>{% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
         </div>
 
-        {# Bloc latéral : informations rapides #}
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-primary text-white fw-bold">
-                    <i class="bi bi-info-circle me-1"></i> En bref
+        {# ── Sidebar sticky ── #}
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card border-0 shadow-sm" style="position:sticky;top:90px;">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=80"
+                     alt="Étudier" style="width:100%;height:120px;object-fit:cover;border-radius:12px 12px 0 0; object-position:center 30%;">
+                <div class="card-header border-0 text-white fw-bold py-3 px-4"
+                     style="background:linear-gradient(135deg,#3498db,#2980b9); margin-top:-1px;">
+                    <i class="bi bi-info-circle me-2"></i>Infos rapides
                 </div>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">Niveau</span>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                        <span class="text-muted small"><i class="bi bi-award me-2 text-primary"></i>Niveau</span>
                         <strong>{{ filiere.niveau }}</strong>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between">
-                        <span class="text-muted">Durée</span>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                        <span class="text-muted small"><i class="bi bi-clock me-2 text-primary"></i>Durée</span>
                         <strong>{{ filiere.duree }}</strong>
                     </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                        <span class="text-muted small"><i class="bi bi-building me-2 text-primary"></i>Établissements</span>
+                        <span class="badge bg-primary rounded-pill">{{ filiere.etablissements|length }}</span>
+                    </li>
                 </ul>
+                <div class="card-footer border-0 bg-white p-4 d-flex flex-column gap-2">
+                    {% if not app.user %}
+                    <a href="{{ path('app_register') }}" class="btn btn-primary w-100">
+                        <i class="bi bi-person-plus me-1"></i>M'inscrire pour postuler
+                    </a>
+                    {% endif %}
+                    <a href="{{ path('filiere_index') }}" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-arrow-left me-1"></i>Toutes les filières
+                    </a>
+                </div>
             </div>
-
-            <a href="{{ path('filiere_index') }}" class="btn btn-outline-secondary w-100 mt-3">
-                <i class="bi bi-arrow-left me-1"></i> Retour aux filières
-            </a>
         </div>
 
     </div>
 </div>
 
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .card:hover img { transform: none; } /* désactive le zoom sur les images ici */
+</style>
 {% endblock %}

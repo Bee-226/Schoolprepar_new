@@ -1,68 +1,69 @@
-{#
-    Barre de navigation du front-office.
-    active_page est passé depuis chaque template pour surligner le lien courant.
-    app.user est disponible globalement via Twig Security extension.
-#}
-<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1a252f;">
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
     <div class="container">
-        <a class="navbar-brand fw-bold fs-4" href="{{ path('home') }}">
-            <span style="color: #3498db;">School</span><span class="text-white">Prepar</span>
+        <a class="navbar-brand fw-bold fs-4 text-white" href="{{ path('home') }}">
+            <span style="color: var(--sp-blue, #3498db);">School</span>Prepar
         </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navFront">
-            <span class="navbar-toggler-icon"></span>
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navFront"
+                style="color: #fff;">
+            <i class="bi bi-list fs-4"></i>
         </button>
 
         <div class="collapse navbar-collapse" id="navFront">
-            <ul class="navbar-nav me-auto gap-1">
+            <ul class="navbar-nav mx-auto gap-1">
                 <li class="nav-item">
-                    <a class="nav-link {{ active_page is defined and active_page == 'home' ? 'active fw-semibold' : '' }}"
+                    <a class="nav-link {{ active_page is defined and active_page == 'home' ? 'active' : '' }}"
                        href="{{ path('home') }}">Accueil</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ active_page is defined and active_page == 'filieres' ? 'active fw-semibold' : '' }}"
+                    <a class="nav-link {{ active_page is defined and active_page == 'filieres' ? 'active' : '' }}"
                        href="{{ path('filiere_index') }}">Filières</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ active_page is defined and active_page == 'etablissements' ? 'active fw-semibold' : '' }}"
+                    <a class="nav-link {{ active_page is defined and active_page == 'etablissements' ? 'active' : '' }}"
                        href="{{ path('etablissement_index') }}">Établissements</a>
                 </li>
             </ul>
 
-            {# Section droite : affiche le profil si connecté, sinon les liens connexion/inscription #}
-            <ul class="navbar-nav ms-auto gap-1 align-items-center">
+            {# Droite : connexion ou profil connecté #}
+            <ul class="navbar-nav ms-auto gap-2 align-items-center">
                 {% if app.user %}
-                    {# L'utilisateur est connecté #}
                     {% if is_granted('ROLE_ADMIN') %}
-                        <li class="nav-item">
-                            <a class="nav-link text-warning" href="{{ path('admin_dashboard') }}">
-                                <i class="bi bi-speedometer2 me-1"></i>Administration
-                            </a>
-                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning fw-semibold" href="{{ path('admin_dashboard') }}">
+                            <i class="bi bi-speedometer2 me-1"></i>Admin
+                        </a>
+                    </li>
                     {% endif %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle me-1"></i>{{ app.user.prenom }}
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#"
+                           role="button" data-bs-toggle="dropdown">
+                            <span class="rounded-circle d-flex align-items-center justify-content-center"
+                                  style="width:32px;height:32px;background:#3498db;color:#fff;font-weight:600;font-size:0.85rem;">
+                                {{ app.user.prenom|slice(0,1)|upper }}
+                            </span>
+                            <span class="d-none d-md-inline">{{ app.user.prenom }}</span>
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius:12px; min-width:180px;">
+                            <li class="px-3 py-2 border-bottom">
+                                <small class="text-muted d-block">Connecté en tant que</small>
+                                <strong class="small">{{ app.user.prenom }} {{ app.user.nom }}</strong>
+                            </li>
                             <li>
-                                <a class="dropdown-item text-danger" href="{{ path('app_logout') }}">
-                                    <i class="bi bi-box-arrow-right me-1"></i>Se déconnecter
+                                <a class="dropdown-item text-danger py-2" href="{{ path('app_logout') }}">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Se déconnecter
                                 </a>
                             </li>
                         </ul>
                     </li>
                 {% else %}
-                    {# L'utilisateur n'est pas connecté #}
                     <li class="nav-item">
-                        <a class="nav-link {{ active_page is defined and active_page == 'login' ? 'active fw-semibold' : '' }}"
-                           href="{{ path('app_login') }}">
-                            <i class="bi bi-box-arrow-in-right me-1"></i>Connexion
-                        </a>
+                        <a class="nav-link {{ active_page is defined and active_page == 'login' ? 'active' : '' }}"
+                           href="{{ path('app_login') }}">Connexion</a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-sm btn-primary ms-1" href="{{ path('app_register') }}">
+                        <a class="btn btn-primary btn-sm px-3" href="{{ path('app_register') }}">
                             Créer un compte
                         </a>
                     </li>
@@ -71,3 +72,6 @@
         </div>
     </div>
 </nav>
+
+{# Espace compensatoire pour la navbar fixe (height: ~72px) #}
+<div style="height: 72px;"></div>

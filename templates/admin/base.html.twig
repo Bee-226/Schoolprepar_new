@@ -5,45 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Admin – SchoolPrepar{% endblock %}</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
-        body { background-color: #f0f2f5; }
-
-        /* Layout principal : sidebar fixe + contenu scrollable */
-        .admin-wrapper {
-            display: flex;
-            min-height: 100vh;
-        }
-        .admin-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .admin-main {
-            flex: 1;
-            padding: 28px;
-            overflow-y: auto;
+        :root {
+            --sp-blue:   #3498db;
+            --sp-dark:   #1a252f;
+            --sp-sidebar-w: 240px;
         }
 
-        /* Mise en évidence du lien actif dans la sidebar */
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+        }
+        h1,h2,h3,h4,h5 { font-family: 'Poppins', sans-serif; }
+
+        /* ── Layout sidebar + contenu ── */
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .admin-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .admin-main    { flex: 1; padding: 28px; overflow-y: auto; }
+
+        /* ── Sidebar ── */
+        .sidebar .nav-link {
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: background 0.18s, color 0.18s;
+        }
         .sidebar .nav-link.active {
-            background-color: #3498db;
-            color: #ffffff !important;
+            background: linear-gradient(135deg, var(--sp-blue), #2980b9);
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(52,152,219,0.35);
         }
         .sidebar .nav-link:hover:not(.active) {
-            background-color: rgba(255,255,255,0.08);
-            color: #ffffff !important;
+            background: rgba(255,255,255,0.09);
+            color: #fff !important;
         }
 
-        /* Tables dans le back-office */
-        .table th { background-color: #f8f9fa; font-weight: 600; }
+        /* ── Cards ── */
+        .card { border-radius: 12px; }
+        .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.09) !important; }
 
-        /* Badge de comptage dans le titre de page */
-        .page-header { margin-bottom: 24px; }
-        .page-header h2 { font-weight: 700; color: #2c3e50; }
+        /* ── Tables ── */
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6c757d;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .table td { vertical-align: middle; }
+        .table-hover tbody tr:hover { background-color: #f8fbff; }
+
+        /* ── En-tête de page ── */
+        .page-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .page-header h2 { font-weight: 700; color: #1a252f; margin-bottom: 4px; }
+
+        /* ── Badges ── */
+        .badge { border-radius: 6px; font-weight: 500; }
+
+        /* ── Boutons ── */
+        .btn { border-radius: 8px; font-weight: 500; }
+        .btn-primary { background: var(--sp-blue); border-color: var(--sp-blue); }
+        .btn-primary:hover { background: #2980b9; border-color: #2980b9; }
+
+        /* ── Focus formulaires ── */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--sp-blue);
+            box-shadow: 0 0 0 0.2rem rgba(52,152,219,0.18);
+        }
+
+        /* ── Flash messages ── */
+        .alert { border-radius: 10px; border: none; }
     </style>
 
     {% block stylesheets %}{% endblock %}
@@ -52,23 +96,33 @@
 
 <div class="admin-wrapper">
 
-    {# Sidebar – incluse une seule fois ici pour tous les templates admin #}
     {% include 'admin/partials/aside.html.twig' %}
 
     <div class="admin-content">
 
-        {# Barre du haut #}
         {% include 'admin/partials/nav.html.twig' %}
 
-        {# Zone de contenu principale du back-office #}
+        {# Flash messages dans l'admin #}
+        {% if app.flashes|length > 0 %}
+        <div class="px-4 pt-3">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type == 'success' ? 'success' : (type == 'error' ? 'danger' : type) }} alert-dismissible fade show shadow-sm">
+                        <i class="bi bi-{{ type == 'success' ? 'check-circle' : 'exclamation-circle' }}-fill me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <main class="admin-main">
             {% block body %}{% endblock %}
         </main>
 
         {% include 'admin/partials/footer.html.twig' %}
-
     </div>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

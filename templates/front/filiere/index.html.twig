@@ -1,53 +1,109 @@
 {% extends 'front/base.html.twig' %}
 
 {% block title %}Filières – SchoolPrepar{% endblock %}
-
 {% set active_page = 'filieres' %}
 
 {% block body %}
 
+{# ── Bannière de page avec image de fond ── #}
+<section class="position-relative overflow-hidden" style="min-height:220px; display:flex; align-items:center;">
+    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80"
+         alt="Filières" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,28,37,0.92) 0%,rgba(44,62,80,0.88) 100%);"></div>
+    <div class="container position-relative py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2" style="--bs-breadcrumb-divider: '›';">
+                <li class="breadcrumb-item"><a href="{{ path('home') }}" class="text-white-50 text-decoration-none">Accueil</a></li>
+                <li class="breadcrumb-item active text-white-50">Filières</li>
+            </ol>
+        </nav>
+        <h1 class="fw-bold text-white mb-1">Toutes les filières</h1>
+        <p class="mb-0" style="color:rgba(255,255,255,0.65);">
+            <i class="bi bi-mortarboard me-1"></i>
+            {{ filieres|length }} formation(s) disponible(s) sur la plateforme
+        </p>
+    </div>
+</section>
+
 <div class="container py-5">
 
-    {# En-tête de page avec fil d'Ariane #}
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('home') }}">Accueil</a></li>
-            <li class="breadcrumb-item active">Filières</li>
-        </ol>
-    </nav>
-
-    <h1 class="fw-bold mb-1">Toutes les filières</h1>
-    <p class="text-muted mb-4">{{ filieres|length }} formation(s) disponible(s) sur la plateforme</p>
+    {% set filiere_images = [
+        'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80',
+        'https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80',
+        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80',
+        'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80',
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+        'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80'
+    ] %}
+    {% set colors = ['#3498db','#27ae60','#e67e22','#8e44ad','#e74c3c','#1abc9c'] %}
+    {% set icons  = ['bi-code-slash','bi-globe','bi-wifi','bi-cpu','bi-gear','bi-graph-up'] %}
 
     <div class="row g-4">
         {% for filiere in filieres %}
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <span class="badge bg-primary">{{ filiere.niveau }}</span>
-                        <span class="text-muted small">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 70 }}">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                {# Image de la filière #}
+                <div class="position-relative overflow-hidden" style="height:175px;">
+                    <img src="{{ filiere_images[loop.index0 % filiere_images|length] }}"
+                         alt="{{ filiere.nom }}"
+                         style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.6) 100%);"></div>
+
+                    <div style="position:absolute;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;">
+                        <span class="badge fw-semibold px-2 py-1"
+                              style="background:{{ colors[loop.index0 % colors|length] }};border-radius:6px;font-size:0.72rem;">
+                            {{ filiere.niveau }}
+                        </span>
+                        <span style="color:rgba(255,255,255,0.85);font-size:0.78rem;">
                             <i class="bi bi-clock me-1"></i>{{ filiere.duree }}
                         </span>
                     </div>
-                    <h5 class="card-title fw-bold">{{ filiere.nom }}</h5>
-                    <p class="card-text text-muted small">{{ filiere.description }}</p>
                 </div>
-                <div class="card-footer bg-transparent border-top-0">
+
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="filiere-icon"
+                             style="width:36px;height:36px;border-radius:9px;background:{{ colors[loop.index0 % colors|length] }}18;color:{{ colors[loop.index0 % colors|length] }};font-size:1rem;flex-shrink:0;">
+                            <i class="bi {{ icons[loop.index0 % icons|length] }}"></i>
+                        </div>
+                        <h6 class="fw-bold mb-0">{{ filiere.nom }}</h6>
+                    </div>
+                    <p class="text-muted small mb-3" style="line-height:1.65;">
+                        {{ filiere.description|slice(0, 110) }}{% if filiere.description|length > 110 %}…{% endif %}
+                    </p>
+                    {% if filiere.etablissements|length > 0 %}
+                    <div class="d-flex align-items-center gap-1">
+                        <i class="bi bi-building small" style="color:{{ colors[loop.index0 % colors|length] }};"></i>
+                        <span class="text-muted small">{{ filiere.etablissements|length }} établissement(s)</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-footer bg-white border-0 pt-0 pb-4 px-4">
                     <a href="{{ path('filiere_show', {id: filiere.id}) }}"
-                       class="btn btn-outline-primary btn-sm w-100">
-                        Voir le détail <i class="bi bi-arrow-right ms-1"></i>
+                       class="btn btn-sm w-100 fw-semibold"
+                       style="background:{{ colors[loop.index0 % colors|length] }}12;color:{{ colors[loop.index0 % colors|length] }};border:1.5px solid {{ colors[loop.index0 % colors|length] }}35;">
+                        Voir le programme <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
             </div>
         </div>
         {% else %}
         <div class="col-12">
-            <div class="alert alert-info">Aucune filière disponible pour le moment.</div>
+            <div class="alert alert-info text-center py-5">
+                <i class="bi bi-mortarboard fs-1 d-block mb-3 text-muted"></i>
+                Aucune filière disponible pour le moment.
+            </div>
         </div>
         {% endfor %}
     </div>
-
 </div>
 
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .card:hover img { transform: scale(1.06); }
+</style>
 {% endblock %}

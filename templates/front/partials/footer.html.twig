@@ -1,28 +1,74 @@
-{# Pied de page commun à toutes les pages du front-office #}
-<footer style="background-color: #1a252f; color: #bdc3c7;" class="mt-auto py-4">
+<footer style="background: linear-gradient(135deg, #0f1c25 0%, #1a252f 100%); color: #8fa3b1;" class="mt-auto pt-5 pb-4">
     <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <h6 class="text-white fw-bold mb-2">SchoolPrepar</h6>
-                <p class="small mb-0">La plateforme qui vous aide à choisir votre parcours et votre établissement.</p>
+        <div class="row g-4 pb-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="mb-3">
+                    <span class="fw-bold fs-4">
+                        <span style="color: #3498db;">School</span><span class="text-white">Prepar</span>
+                    </span>
+                </div>
+                <p class="small" style="line-height:1.8;">
+                    La plateforme gabonaise qui connecte les étudiants aux meilleures formations
+                    et établissements pour construire un avenir réussi.
+                </p>
+                <div class="d-flex gap-2 mt-3">
+                    <a href="#" class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:36px;height:36px;background:rgba(255,255,255,0.08); color:#8fa3b1;">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:36px;height:36px;background:rgba(255,255,255,0.08); color:#8fa3b1;">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="#" class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                       style="width:36px;height:36px;background:rgba(255,255,255,0.08); color:#8fa3b1;">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                </div>
             </div>
-            <div class="col-md-4 mb-3">
-                <h6 class="text-white fw-bold mb-2">Navigation</h6>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">Navigation</h6>
                 <ul class="list-unstyled small">
-                    <li><a href="{{ path('home') }}" class="text-decoration-none" style="color: #bdc3c7;">Accueil</a></li>
-                    <li><a href="{{ path('filiere_index') }}" class="text-decoration-none" style="color: #bdc3c7;">Filières</a></li>
-                    <li><a href="{{ path('etablissement_index') }}" class="text-decoration-none" style="color: #bdc3c7;">Établissements</a></li>
+                    <li class="mb-2"><a href="{{ path('home') }}" class="text-decoration-none" style="color:#8fa3b1;" onmouseover="this.style.color='#3498db'" onmouseout="this.style.color='#8fa3b1'">Accueil</a></li>
+                    <li class="mb-2"><a href="{{ path('filiere_index') }}" class="text-decoration-none" style="color:#8fa3b1;" onmouseover="this.style.color='#3498db'" onmouseout="this.style.color='#8fa3b1'">Filières</a></li>
+                    <li class="mb-2"><a href="{{ path('etablissement_index') }}" class="text-decoration-none" style="color:#8fa3b1;" onmouseover="this.style.color='#3498db'" onmouseout="this.style.color='#8fa3b1'">Établissements</a></li>
                 </ul>
             </div>
-            <div class="col-md-4 mb-3">
-                <h6 class="text-white fw-bold mb-2">Contact</h6>
-                <p class="small mb-0">contact@schoolprepar.ga</p>
-                <p class="small mb-0">Libreville, Gabon</p>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">Compte</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="{{ path('app_login') }}" class="text-decoration-none" style="color:#8fa3b1;" onmouseover="this.style.color='#3498db'" onmouseout="this.style.color='#8fa3b1'">Se connecter</a></li>
+                    <li class="mb-2"><a href="{{ path('app_register') }}" class="text-decoration-none" style="color:#8fa3b1;" onmouseover="this.style.color='#3498db'" onmouseout="this.style.color='#8fa3b1'">Créer un compte</a></li>
+                </ul>
             </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-white fw-bold mb-3 text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">Contact</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2 d-flex align-items-center gap-2">
+                        <i class="bi bi-envelope" style="color:#3498db;"></i>
+                        contact@schoolprepar.ga
+                    </li>
+                    <li class="mb-2 d-flex align-items-center gap-2">
+                        <i class="bi bi-geo-alt" style="color:#3498db;"></i>
+                        Libreville, Gabon
+                    </li>
+                </ul>
+            </div>
+
         </div>
-        <hr style="border-color: #2c3e50;">
-        <p class="text-center small mb-0">
-            &copy; {{ "now"|date("Y") }} SchoolPrepar – Tous droits réservés
-        </p>
+
+        <div class="border-top py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
+             style="border-color: rgba(255,255,255,0.08) !important;">
+            <p class="small mb-0">
+                &copy; {{ "now"|date("Y") }} SchoolPrepar – Tous droits réservés
+            </p>
+            <p class="small mb-0">
+                Fait avec <i class="bi bi-heart-fill" style="color:#e74c3c;"></i> à Libreville
+            </p>
+        </div>
     </div>
 </footer>
